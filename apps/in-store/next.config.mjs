@@ -1,3 +1,3 @@
 import { storefrontConfig } from '../../scripts/workspaces/next-config.mjs';
 
-export default storefrontConfig('in-store');
+export default storefrontConfig();
