@@ -7,8 +7,8 @@ import {
   CatalogAction,
   CollectionIndex,
   type OpenAction,
-} from '@conce/storefront/shared/ui/molecules/proposal-cover';
-import { StoreMap, directionsUrl } from '@conce/storefront/shared/ui/molecules/store-map';
+} from '@shop/storefront/shared/ui/molecules/proposal-cover';
+import { StoreMap } from '@shop/storefront/shared/ui/molecules/store-map';
 
 export function Hero({ onOpen }: { onOpen: OpenAction }) {
   const { t: t } = useTranslation('directions');
@@ -19,9 +19,9 @@ export function Hero({ onOpen }: { onOpen: OpenAction }) {
       <div className="visit-scene">
         <CoverPhoto design="in-store" />
         <div className="address-sign">
-          <small className="eyebrow">{t('wholesaleGoods')} / Concepción</small>
+          <small className="eyebrow">{t('wholesaleGoods')}</small>
           <CoverTitle design="in-store" />
-          <strong>Lincoyán 877</strong>
+          <strong>{art('pickupLocation')}</strong>
         </div>
       </div>
       <StoreMap />
@@ -32,9 +32,9 @@ export function Hero({ onOpen }: { onOpen: OpenAction }) {
         <h2>{t('hours')}</h2>
         <p>{art('openingHours')}</p>
         <div className="cover-actions">
-          <a href={directionsUrl} className="proposal-button">
+          <button type="button" onClick={() => onOpen('quick')} className="proposal-button">
             {art('directions')}
-          </a>
+          </button>
           <CatalogAction />
         </div>
       </div>
